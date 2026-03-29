@@ -1,0 +1,97 @@
+{
+  "traceEvents": [
+    {
+      "name": "heap_used_mb",
+      "cat": "memory",
+      "ph": "C",
+      "ts": 0,
+      "pid": 42,
+      "tid": 7,
+      "args": {
+        "value": 80.5
+      }
+    },
+    {
+      "name": "rss_mb",
+      "cat": "memory",
+      "ph": "C",
+      "ts": 0,
+      "pid": 42,
+      "tid": 7,
+      "args": {
+        "value": 160.2
+      }
+    },
+    {
+      "name": "heap_used_mb",
+      "cat": "memory",
+      "ph": "C",
+      "ts": 15000000,
+      "pid": 42,
+      "tid": 7,
+      "args": {
+        "value": 101.8
+      }
+    },
+    {
+      "name": "rss_mb",
+      "cat": "memory",
+      "ph": "C",
+      "ts": 15000000,
+      "pid": 42,
+      "tid": 7,
+      "args": {
+        "value": 188.4
+      }
+    },
+    {
+      "name": "heap_used_mb",
+      "cat": "memory",
+      "ph": "C",
+      "ts": 30000000,
+      "pid": 42,
+      "tid": 7,
+      "args": {
+        "value": 129.6
+      }
+    },
+    {
+      "name": "rss_mb",
+      "cat": "memory",
+      "ph": "C",
+      "ts": 30000000,
+      "pid": 42,
+      "tid": 7,
+      "args": {
+        "value": 221.1
+      }
+    },
+    {
+      "name": "suspect:RequestContext",
+      "cat": "investigation",
+      "ph": "i",
+      "s": "g",
+      "ts": 30000000,
+      "pid": 42,
+      "tid": 7,
+      "args": {
+        "score": 34000,
+        "growth_bytes": 33000
+      }
+    },
+    {
+      "name": "suspect:Buffer",
+      "cat": "investigation",
+      "ph": "i",
+      "s": "g",
+      "ts": 30000000,
+      "pid": 42,
+      "tid": 7,
+      "args": {
+        "score": 15000,
+        "growth_bytes": 12100
+      }
+    }
+  ],
+  "displayTimeUnit": "ms"
+}

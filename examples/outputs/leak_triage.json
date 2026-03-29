@@ -1,0 +1,50 @@
+{
+  "kind": "three_snapshot_leak_triage",
+  "snapshots": {
+    "baseline": "baseline",
+    "mid": "mid",
+    "latest": "latest"
+  },
+  "top_suspects": [
+    {
+      "class_name": "RequestContext",
+      "baseline_retained": 14600,
+      "mid_retained": 26600,
+      "latest_retained": 47600,
+      "total_retained_growth": 33000,
+      "object_growth": 2,
+      "monotonic_growth": true,
+      "suspicion_score": 39800
+    },
+    {
+      "class_name": "Buffer",
+      "baseline_retained": 12400,
+      "mid_retained": 21500,
+      "latest_retained": 31500,
+      "total_retained_growth": 19100,
+      "object_growth": 2,
+      "monotonic_growth": true,
+      "suspicion_score": 23120
+    },
+    {
+      "class_name": "String",
+      "baseline_retained": 2000,
+      "mid_retained": 2300,
+      "latest_retained": 2500,
+      "total_retained_growth": 500,
+      "object_growth": 0,
+      "monotonic_growth": true,
+      "suspicion_score": 600
+    },
+    {
+      "class_name": "Array",
+      "baseline_retained": 8100,
+      "mid_retained": 8350,
+      "latest_retained": 8500,
+      "total_retained_growth": 400,
+      "object_growth": 0,
+      "monotonic_growth": true,
+      "suspicion_score": 480
+    }
+  ]
+}
