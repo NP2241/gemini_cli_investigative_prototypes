@@ -1,0 +1,47 @@
+{
+  "snapshot_id": "baseline",
+  "timestamp_ms": 0,
+  "total_objects": 5,
+  "total_self_size": 6300,
+  "total_retained_size": 14000,
+  "class_aggregates": [
+    {
+      "class_name": "EventListener",
+      "object_count": 2,
+      "self_size": 3100,
+      "retained_size": 7200
+    },
+    {
+      "class_name": "Closure",
+      "object_count": 2,
+      "self_size": 2300,
+      "retained_size": 5000
+    },
+    {
+      "class_name": "Array",
+      "object_count": 1,
+      "self_size": 900,
+      "retained_size": 1800
+    }
+  ],
+  "top_classes_by_retained_size": [
+    {
+      "class_name": "EventListener",
+      "object_count": 2,
+      "self_size": 3100,
+      "retained_size": 7200
+    },
+    {
+      "class_name": "Closure",
+      "object_count": 2,
+      "self_size": 2300,
+      "retained_size": 5000
+    },
+    {
+      "class_name": "Array",
+      "object_count": 1,
+      "self_size": 900,
+      "retained_size": 1800
+    }
+  ]
+}

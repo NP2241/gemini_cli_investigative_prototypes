@@ -1,0 +1,125 @@
+{
+  "kind": "investigation_bundle_v1",
+  "capture_metadata": {
+    "mode": "simulated_capture",
+    "simulate_input_dir": "/Users/neilpendyala/Downloads/gemini_cli_investigative_prototypes/examples/heapsnapshots_listener_leak",
+    "raw_dir": "examples/outputs/evaluation/listener_bundle/raw",
+    "normalized_dir": "examples/outputs/evaluation/listener_bundle/normalized"
+  },
+  "snapshots": [
+    {
+      "label": "baseline",
+      "path": "examples/outputs/evaluation/listener_bundle/normalized/01_baseline.json",
+      "snapshot_id": "baseline",
+      "timestamp_ms": 0
+    },
+    {
+      "label": "mid",
+      "path": "examples/outputs/evaluation/listener_bundle/normalized/02_mid.json",
+      "snapshot_id": "mid",
+      "timestamp_ms": 15000
+    },
+    {
+      "label": "latest",
+      "path": "examples/outputs/evaluation/listener_bundle/normalized/03_latest.json",
+      "snapshot_id": "latest",
+      "timestamp_ms": 30000
+    }
+  ],
+  "triage": {
+    "kind": "three_snapshot_leak_triage",
+    "snapshots": {
+      "baseline": "baseline",
+      "mid": "mid",
+      "latest": "latest"
+    },
+    "top_suspects": [
+      {
+        "class_name": "EventListener",
+        "baseline_retained": 7200,
+        "mid_retained": 14200,
+        "latest_retained": 25100,
+        "total_retained_growth": 17900,
+        "object_growth": 2,
+        "monotonic_growth": true,
+        "suspicion_score": 21680
+      },
+      {
+        "class_name": "Closure",
+        "baseline_retained": 5000,
+        "mid_retained": 5500,
+        "latest_retained": 5950,
+        "total_retained_growth": 950,
+        "object_growth": 0,
+        "monotonic_growth": true,
+        "suspicion_score": 1140
+      },
+      {
+        "class_name": "Array",
+        "baseline_retained": 1800,
+        "mid_retained": 1900,
+        "latest_retained": 2000,
+        "total_retained_growth": 200,
+        "object_growth": 0,
+        "monotonic_growth": true,
+        "suspicion_score": 240
+      }
+    ]
+  },
+  "root_cause_suggestions": [
+    {
+      "class_name": "EventListener",
+      "why_flagged": "EventListener ranked high with suspicion score 21680.",
+      "evidence": [
+        "retained growth = 17900 bytes",
+        "object growth = 2",
+        "monotonic growth = True"
+      ],
+      "root_cause_hypothesis": "Objects likely survive across phases due to retained references (cache/listener/session lifecycle mismatch).",
+      "next_debugging_steps": [
+        "Filter heap snapshots by `EventListener` and inspect dominators/retainers.",
+        "Add lifecycle logging around creation and disposal points.",
+        "Capture a fourth snapshot after forced GC to validate survivorship."
+      ]
+    },
+    {
+      "class_name": "Closure",
+      "why_flagged": "Closure ranked high with suspicion score 1140.",
+      "evidence": [
+        "retained growth = 950 bytes",
+        "object growth = 0",
+        "monotonic growth = True"
+      ],
+      "root_cause_hypothesis": "Retained bytes rise steadily; investigate long-lived owners and roots.",
+      "next_debugging_steps": [
+        "Filter heap snapshots by `Closure` and inspect dominators/retainers.",
+        "Add lifecycle logging around creation and disposal points.",
+        "Capture a fourth snapshot after forced GC to validate survivorship."
+      ]
+    },
+    {
+      "class_name": "Array",
+      "why_flagged": "Array ranked high with suspicion score 240.",
+      "evidence": [
+        "retained growth = 200 bytes",
+        "object growth = 0",
+        "monotonic growth = True"
+      ],
+      "root_cause_hypothesis": "Retained bytes rise steadily; investigate long-lived owners and roots.",
+      "next_debugging_steps": [
+        "Filter heap snapshots by `Array` and inspect dominators/retainers.",
+        "Add lifecycle logging around creation and disposal points.",
+        "Capture a fourth snapshot after forced GC to validate survivorship."
+      ]
+    }
+  ],
+  "recommended_next_steps": [
+    "Inspect top suspect retainers in DevTools heap viewer.",
+    "Instrument creation/disposal boundaries in the target code path.",
+    "Repeat 3-snapshot run on representative workload and compare suspect stability."
+  ],
+  "artifacts": {
+    "perfetto_trace": "examples/outputs/evaluation/listener_bundle/investigation_trace.perfetto.json",
+    "normalized_trace_input": "examples/outputs/evaluation/listener_bundle/normalized_investigation.json"
+  }
+}

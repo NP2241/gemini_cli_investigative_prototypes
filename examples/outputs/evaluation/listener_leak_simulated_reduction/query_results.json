@@ -1,0 +1,174 @@
+{
+  "kind": "investigation_query_results_v1",
+  "source_bundle": "examples/outputs/evaluation/listener_bundle/investigation_bundle.json",
+  "query_count": 5,
+  "queries": [
+    {
+      "query_id": "top_growth_suspects",
+      "description": "Top suspects by retained-size growth.",
+      "kept_count": 3,
+      "filtered_out_count": 0,
+      "results": [
+        {
+          "class_name": "EventListener",
+          "total_retained_growth": 17900,
+          "monotonic_growth": true,
+          "surviving_signal_score": 40280,
+          "why_survived": "Ranked within top retained-size growth."
+        },
+        {
+          "class_name": "Closure",
+          "total_retained_growth": 950,
+          "monotonic_growth": true,
+          "surviving_signal_score": 2590,
+          "why_survived": "Ranked within top retained-size growth."
+        },
+        {
+          "class_name": "Array",
+          "total_retained_growth": 200,
+          "monotonic_growth": true,
+          "surviving_signal_score": 940,
+          "why_survived": "Ranked within top retained-size growth."
+        }
+      ]
+    },
+    {
+      "query_id": "monotonic_candidates",
+      "description": "Monotonic growth suspects with highest suspicion.",
+      "kept_count": 3,
+      "filtered_out_count": 0,
+      "results": [
+        {
+          "class_name": "EventListener",
+          "suspicion_score": 21680,
+          "object_growth": 2,
+          "surviving_signal_score": 40280,
+          "why_survived": "Monotonic across snapshots with strong suspicion score."
+        },
+        {
+          "class_name": "Closure",
+          "suspicion_score": 1140,
+          "object_growth": 0,
+          "surviving_signal_score": 2590,
+          "why_survived": "Monotonic across snapshots with strong suspicion score."
+        },
+        {
+          "class_name": "Array",
+          "suspicion_score": 240,
+          "object_growth": 0,
+          "surviving_signal_score": 940,
+          "why_survived": "Monotonic across snapshots with strong suspicion score."
+        }
+      ]
+    },
+    {
+      "query_id": "root_cause_candidates",
+      "description": "Evidence-backed root-cause candidates from suggestions + triage.",
+      "kept_count": 3,
+      "filtered_out_count": 0,
+      "results": [
+        {
+          "class_name": "EventListener",
+          "why_survived": "EventListener ranked high with suspicion score 21680.",
+          "evidence": [
+            "retained growth = 17900 bytes",
+            "object growth = 2"
+          ],
+          "root_cause_hypothesis": "Objects likely survive across phases due to retained references (cache/listener/session lifecycle mismatch).",
+          "next_debugging_steps": [
+            "Filter heap snapshots by `EventListener` and inspect dominators/retainers.",
+            "Add lifecycle logging around creation and disposal points."
+          ],
+          "suspicion_score": 21680,
+          "surviving_signal_score": 40280
+        },
+        {
+          "class_name": "Closure",
+          "why_survived": "Closure ranked high with suspicion score 1140.",
+          "evidence": [
+            "retained growth = 950 bytes",
+            "object growth = 0"
+          ],
+          "root_cause_hypothesis": "Retained bytes rise steadily; investigate long-lived owners and roots.",
+          "next_debugging_steps": [
+            "Filter heap snapshots by `Closure` and inspect dominators/retainers.",
+            "Add lifecycle logging around creation and disposal points."
+          ],
+          "suspicion_score": 1140,
+          "surviving_signal_score": 2590
+        },
+        {
+          "class_name": "Array",
+          "why_survived": "Array ranked high with suspicion score 240.",
+          "evidence": [
+            "retained growth = 200 bytes",
+            "object growth = 0"
+          ],
+          "root_cause_hypothesis": "Retained bytes rise steadily; investigate long-lived owners and roots.",
+          "next_debugging_steps": [
+            "Filter heap snapshots by `Array` and inspect dominators/retainers.",
+            "Add lifecycle logging around creation and disposal points."
+          ],
+          "suspicion_score": 240,
+          "surviving_signal_score": 940
+        }
+      ]
+    },
+    {
+      "query_id": "timeline_focus",
+      "description": "Compact findings for timeline annotations and perf investigation.",
+      "kept_count": 3,
+      "filtered_out_count": 0,
+      "results": [
+        {
+          "event_name": "suspect:EventListener",
+          "timestamp_ms": 30000,
+          "growth_bytes": 17900,
+          "suspicion_score": 21680,
+          "surviving_signal_score": 40280,
+          "why_survived": "Top suspicious classes selected for timeline signal."
+        },
+        {
+          "event_name": "suspect:Closure",
+          "timestamp_ms": 30000,
+          "growth_bytes": 950,
+          "suspicion_score": 1140,
+          "surviving_signal_score": 2590,
+          "why_survived": "Top suspicious classes selected for timeline signal."
+        },
+        {
+          "event_name": "suspect:Array",
+          "timestamp_ms": 30000,
+          "growth_bytes": 200,
+          "suspicion_score": 240,
+          "surviving_signal_score": 940,
+          "why_survived": "Top suspicious classes selected for timeline signal."
+        }
+      ]
+    },
+    {
+      "query_id": "anomaly_vs_baseline",
+      "description": "Classes that are more prominent in anomaly run vs baseline run.",
+      "kept_count": 2,
+      "filtered_out_count": 0,
+      "results": [
+        {
+          "class_name": "EventListener",
+          "anomaly_delta_growth": 17900,
+          "current_growth": 17900,
+          "baseline_growth": 0,
+          "surviving_signal_score": 58180,
+          "why_survived": "Growth materially higher than baseline run."
+        },
+        {
+          "class_name": "Closure",
+          "anomaly_delta_growth": 950,
+          "current_growth": 950,
+          "baseline_growth": 0,
+          "surviving_signal_score": 3540,
+          "why_survived": "Growth materially higher than baseline run."
+        }
+      ]
+    }
+  ]
+}

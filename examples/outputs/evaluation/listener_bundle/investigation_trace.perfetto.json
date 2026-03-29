@@ -1,0 +1,146 @@
+{
+  "traceEvents": [
+    {
+      "name": "heap_used_mb",
+      "cat": "memory",
+      "ph": "C",
+      "ts": 0,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "value": 0.006
+      }
+    },
+    {
+      "name": "retained_mb",
+      "cat": "memory",
+      "ph": "C",
+      "ts": 0,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "value": 0.0134
+      }
+    },
+    {
+      "name": "phase:baseline",
+      "cat": "capture_phase",
+      "ph": "i",
+      "s": "g",
+      "ts": 0,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "label": "baseline"
+      }
+    },
+    {
+      "name": "heap_used_mb",
+      "cat": "memory",
+      "ph": "C",
+      "ts": 15000000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "value": 0.0086
+      }
+    },
+    {
+      "name": "retained_mb",
+      "cat": "memory",
+      "ph": "C",
+      "ts": 15000000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "value": 0.0206
+      }
+    },
+    {
+      "name": "phase:mid",
+      "cat": "capture_phase",
+      "ph": "i",
+      "s": "g",
+      "ts": 15000000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "label": "mid"
+      }
+    },
+    {
+      "name": "heap_used_mb",
+      "cat": "memory",
+      "ph": "C",
+      "ts": 30000000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "value": 0.0122
+      }
+    },
+    {
+      "name": "retained_mb",
+      "cat": "memory",
+      "ph": "C",
+      "ts": 30000000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "value": 0.0315
+      }
+    },
+    {
+      "name": "phase:latest",
+      "cat": "capture_phase",
+      "ph": "i",
+      "s": "g",
+      "ts": 30000000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "label": "latest"
+      }
+    },
+    {
+      "name": "suspect:EventListener",
+      "cat": "investigation",
+      "ph": "i",
+      "s": "g",
+      "ts": 30000000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "score": 21680,
+        "growth_bytes": 17900
+      }
+    },
+    {
+      "name": "suspect:Closure",
+      "cat": "investigation",
+      "ph": "i",
+      "s": "g",
+      "ts": 30000000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "score": 1140,
+        "growth_bytes": 950
+      }
+    },
+    {
+      "name": "suspect:Array",
+      "cat": "investigation",
+      "ph": "i",
+      "s": "g",
+      "ts": 30000000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "score": 240,
+        "growth_bytes": 200
+      }
+    }
+  ],
+  "displayTimeUnit": "ms"
+}

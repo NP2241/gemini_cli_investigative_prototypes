@@ -1,0 +1,28 @@
+{
+  "snapshot": {
+    "meta": {
+      "node_fields": ["type", "name", "id", "self_size", "edge_count", "trace_node_id", "detachedness"],
+      "node_types": [
+        ["hidden", "array", "string", "object", "code", "closure", "regexp", "number", "native", "synthetic", "concatenated string", "sliced string", "symbol", "bigint"],
+        "string",
+        "number",
+        "number",
+        "number",
+        "number",
+        "number"
+      ],
+      "edge_fields": ["type", "name_or_index", "to_node"],
+      "edge_types": [["context", "element", "property", "internal", "hidden", "shortcut", "weak"], "string_or_number", "node"]
+    },
+    "node_count": 2,
+    "edge_count": 1
+  },
+  "nodes": [
+    3, 0, 1, 120, 1, 0, 0,
+    3, 1, 2, 300, 0, 0, 0
+  ],
+  "edges": [
+    2, 0, 7
+  ],
+  "strings": ["RequestContext", "Buffer"]
+}

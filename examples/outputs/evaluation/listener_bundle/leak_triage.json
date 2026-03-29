@@ -1,0 +1,40 @@
+{
+  "kind": "three_snapshot_leak_triage",
+  "snapshots": {
+    "baseline": "baseline",
+    "mid": "mid",
+    "latest": "latest"
+  },
+  "top_suspects": [
+    {
+      "class_name": "EventListener",
+      "baseline_retained": 7200,
+      "mid_retained": 14200,
+      "latest_retained": 25100,
+      "total_retained_growth": 17900,
+      "object_growth": 2,
+      "monotonic_growth": true,
+      "suspicion_score": 21680
+    },
+    {
+      "class_name": "Closure",
+      "baseline_retained": 5000,
+      "mid_retained": 5500,
+      "latest_retained": 5950,
+      "total_retained_growth": 950,
+      "object_growth": 0,
+      "monotonic_growth": true,
+      "suspicion_score": 1140
+    },
+    {
+      "class_name": "Array",
+      "baseline_retained": 1800,
+      "mid_retained": 1900,
+      "latest_retained": 2000,
+      "total_retained_growth": 200,
+      "object_growth": 0,
+      "monotonic_growth": true,
+      "suspicion_score": 240
+    }
+  ]
+}

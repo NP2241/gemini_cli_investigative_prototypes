@@ -1,0 +1,59 @@
+{
+  "snapshot_id": "mid",
+  "timestamp_ms": 15000,
+  "total_objects": 9,
+  "total_self_size": 24500,
+  "total_retained_size": 58750,
+  "class_aggregates": [
+    {
+      "class_name": "RequestContext",
+      "object_count": 3,
+      "self_size": 10500,
+      "retained_size": 26600
+    },
+    {
+      "class_name": "Buffer",
+      "object_count": 3,
+      "self_size": 8550,
+      "retained_size": 21500
+    },
+    {
+      "class_name": "Array",
+      "object_count": 2,
+      "self_size": 4050,
+      "retained_size": 8350
+    },
+    {
+      "class_name": "String",
+      "object_count": 1,
+      "self_size": 1400,
+      "retained_size": 2300
+    }
+  ],
+  "top_classes_by_retained_size": [
+    {
+      "class_name": "RequestContext",
+      "object_count": 3,
+      "self_size": 10500,
+      "retained_size": 26600
+    },
+    {
+      "class_name": "Buffer",
+      "object_count": 3,
+      "self_size": 8550,
+      "retained_size": 21500
+    },
+    {
+      "class_name": "Array",
+      "object_count": 2,
+      "self_size": 4050,
+      "retained_size": 8350
+    },
+    {
+      "class_name": "String",
+      "object_count": 1,
+      "self_size": 1400,
+      "retained_size": 2300
+    }
+  ]
+}

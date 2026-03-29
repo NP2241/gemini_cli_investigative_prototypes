@@ -1,0 +1,57 @@
+{
+  "kind": "evaluation_metrics_v1",
+  "method_notes": [
+    "Paper-inspired: SQL-summary-style deterministic local reduction before interpretation.",
+    "Paper-inspired: contrastive anomaly-vs-baseline prominence scoring.",
+    "Paper-inspired: 3-snapshot memory debugging then high-signal reduction."
+  ],
+  "public_dataset_used": false,
+  "dataset_notes": "No practical public benchmark corpus found in-scope for this narrow prototype; used reproducible local scenarios (live node leak, simulated listener leak, stable control).",
+  "scenario_count": 3,
+  "average_byte_reduction_ratio": 0.6773,
+  "average_token_reduction_ratio": 0.6775,
+  "scenarios": [
+    {
+      "scenario": "node_leak_live",
+      "bundle_path": "/Users/neilpendyala/Downloads/gemini_cli_investigative_prototypes/examples/outputs/node_leak_demo_bundle/investigation_bundle.json",
+      "reduction_dir": "examples/outputs/evaluation/node_leak_live_reduction",
+      "raw_bytes": 8506,
+      "reduced_bytes": 2204,
+      "raw_token_proxy": 2126,
+      "reduced_token_proxy": 551,
+      "byte_reduction_ratio": 0.7409,
+      "token_reduction_ratio": 0.7408,
+      "anomaly_top_class": "system / JSArrayBufferData",
+      "expected_signal_hint": "buffer",
+      "expected_signal_present_in_reduction": true
+    },
+    {
+      "scenario": "listener_leak_simulated",
+      "bundle_path": "examples/outputs/evaluation/listener_bundle/investigation_bundle.json",
+      "reduction_dir": "examples/outputs/evaluation/listener_leak_simulated_reduction",
+      "raw_bytes": 4411,
+      "reduced_bytes": 2081,
+      "raw_token_proxy": 1102,
+      "reduced_token_proxy": 520,
+      "byte_reduction_ratio": 0.5282,
+      "token_reduction_ratio": 0.5281,
+      "anomaly_top_class": "EventListener",
+      "expected_signal_hint": "eventlistener",
+      "expected_signal_present_in_reduction": true
+    },
+    {
+      "scenario": "stable_low_signal",
+      "bundle_path": "examples/outputs/evaluation/stable_bundle/investigation_bundle.json",
+      "reduction_dir": "examples/outputs/evaluation/stable_low_signal_reduction",
+      "raw_bytes": 1627,
+      "reduced_bytes": 386,
+      "raw_token_proxy": 406,
+      "reduced_token_proxy": 96,
+      "byte_reduction_ratio": 0.7628,
+      "token_reduction_ratio": 0.7635,
+      "anomaly_top_class": null,
+      "expected_signal_hint": null,
+      "expected_signal_present_in_reduction": null
+    }
+  ]
+}

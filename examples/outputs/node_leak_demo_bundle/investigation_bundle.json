@@ -1,0 +1,228 @@
+{
+  "kind": "investigation_bundle_v1",
+  "capture_metadata": {
+    "mode": "live_cdp",
+    "inspect_ws_url": "ws://127.0.0.1:9229/fd2e0b18-19a8-4904-aca4-03a60d18ef4a",
+    "interval_sec": 5.0,
+    "raw_dir": "/Users/neilpendyala/Downloads/gemini_cli_investigative_prototypes/examples/outputs/node_leak_demo_bundle/raw",
+    "normalized_dir": "/Users/neilpendyala/Downloads/gemini_cli_investigative_prototypes/examples/outputs/node_leak_demo_bundle/normalized",
+    "inspect_http_url": "http://127.0.0.1:9229",
+    "inspect_target_hint": "leaky_server"
+  },
+  "snapshots": [
+    {
+      "label": "baseline",
+      "path": "/Users/neilpendyala/Downloads/gemini_cli_investigative_prototypes/examples/outputs/node_leak_demo_bundle/normalized/01_baseline.json",
+      "snapshot_id": "baseline",
+      "timestamp_ms": 661
+    },
+    {
+      "label": "mid",
+      "path": "/Users/neilpendyala/Downloads/gemini_cli_investigative_prototypes/examples/outputs/node_leak_demo_bundle/normalized/02_mid.json",
+      "snapshot_id": "mid",
+      "timestamp_ms": 6562
+    },
+    {
+      "label": "latest",
+      "path": "/Users/neilpendyala/Downloads/gemini_cli_investigative_prototypes/examples/outputs/node_leak_demo_bundle/normalized/03_latest.json",
+      "snapshot_id": "latest",
+      "timestamp_ms": 12553
+    }
+  ],
+  "triage": {
+    "kind": "three_snapshot_leak_triage",
+    "snapshots": {
+      "baseline": "baseline",
+      "mid": "mid",
+      "latest": "latest"
+    },
+    "top_suspects": [
+      {
+        "class_name": "system / JSArrayBufferData",
+        "baseline_retained": 3942600,
+        "mid_retained": 15247560,
+        "latest_retained": 26552520,
+        "total_retained_growth": 22609920,
+        "object_growth": 2760,
+        "monotonic_growth": true,
+        "suspicion_score": 27407904
+      },
+      {
+        "class_name": "Buffer",
+        "baseline_retained": 50288,
+        "mid_retained": 193808,
+        "latest_retained": 337328,
+        "total_retained_growth": 287040,
+        "object_growth": 2760,
+        "monotonic_growth": true,
+        "suspicion_score": 620448
+      },
+      {
+        "class_name": "ArrayBuffer",
+        "baseline_retained": 49368,
+        "mid_retained": 181848,
+        "latest_retained": 314328,
+        "total_retained_growth": 264960,
+        "object_growth": 2760,
+        "monotonic_growth": true,
+        "suspicion_score": 593952
+      },
+      {
+        "class_name": "Object",
+        "baseline_retained": 62080,
+        "mid_retained": 139360,
+        "latest_retained": 216640,
+        "total_retained_growth": 154560,
+        "object_growth": 2760,
+        "monotonic_growth": true,
+        "suspicion_score": 461472
+      },
+      {
+        "class_name": "heap number",
+        "baseline_retained": 9088,
+        "mid_retained": 31168,
+        "latest_retained": 53248,
+        "total_retained_growth": 44160,
+        "object_growth": 2760,
+        "monotonic_growth": true,
+        "suspicion_score": 328992
+      },
+      {
+        "class_name": "(object elements)",
+        "baseline_retained": 44136,
+        "mid_retained": 59800,
+        "latest_retained": 75568,
+        "total_retained_growth": 31432,
+        "object_growth": 46,
+        "monotonic_growth": true,
+        "suspicion_score": 42318
+      },
+      {
+        "class_name": "system / TrustedByteArray",
+        "baseline_retained": 138976,
+        "mid_retained": 144136,
+        "latest_retained": 144136,
+        "total_retained_growth": 5160,
+        "object_growth": 13,
+        "monotonic_growth": true,
+        "suspicion_score": 7492
+      },
+      {
+        "class_name": "",
+        "baseline_retained": 422880,
+        "mid_retained": 428928,
+        "latest_retained": 428928,
+        "total_retained_growth": 6048,
+        "object_growth": -3,
+        "monotonic_growth": true,
+        "suspicion_score": 7257
+      },
+      {
+        "class_name": "Array",
+        "baseline_retained": 4064,
+        "mid_retained": 4800,
+        "latest_retained": 5536,
+        "total_retained_growth": 1472,
+        "object_growth": 46,
+        "monotonic_growth": true,
+        "suspicion_score": 6366
+      },
+      {
+        "class_name": "system / ProtectedFixedArray",
+        "baseline_retained": 2616,
+        "mid_retained": 5600,
+        "latest_retained": 5600,
+        "total_retained_growth": 2984,
+        "object_growth": 10,
+        "monotonic_growth": true,
+        "suspicion_score": 4580
+      }
+    ]
+  },
+  "root_cause_suggestions": [
+    {
+      "class_name": "system / JSArrayBufferData",
+      "why_flagged": "system / JSArrayBufferData ranked high with suspicion score 27407904.",
+      "evidence": [
+        "retained growth = 22609920 bytes",
+        "object growth = 2760",
+        "monotonic growth = True"
+      ],
+      "root_cause_hypothesis": "Objects likely survive across phases due to retained references (cache/listener/session lifecycle mismatch).",
+      "next_debugging_steps": [
+        "Filter heap snapshots by `system / JSArrayBufferData` and inspect dominators/retainers.",
+        "Add lifecycle logging around creation and disposal points.",
+        "Capture a fourth snapshot after forced GC to validate survivorship."
+      ]
+    },
+    {
+      "class_name": "Buffer",
+      "why_flagged": "Buffer ranked high with suspicion score 620448.",
+      "evidence": [
+        "retained growth = 287040 bytes",
+        "object growth = 2760",
+        "monotonic growth = True"
+      ],
+      "root_cause_hypothesis": "Objects likely survive across phases due to retained references (cache/listener/session lifecycle mismatch).",
+      "next_debugging_steps": [
+        "Filter heap snapshots by `Buffer` and inspect dominators/retainers.",
+        "Add lifecycle logging around creation and disposal points.",
+        "Capture a fourth snapshot after forced GC to validate survivorship."
+      ]
+    },
+    {
+      "class_name": "ArrayBuffer",
+      "why_flagged": "ArrayBuffer ranked high with suspicion score 593952.",
+      "evidence": [
+        "retained growth = 264960 bytes",
+        "object growth = 2760",
+        "monotonic growth = True"
+      ],
+      "root_cause_hypothesis": "Objects likely survive across phases due to retained references (cache/listener/session lifecycle mismatch).",
+      "next_debugging_steps": [
+        "Filter heap snapshots by `ArrayBuffer` and inspect dominators/retainers.",
+        "Add lifecycle logging around creation and disposal points.",
+        "Capture a fourth snapshot after forced GC to validate survivorship."
+      ]
+    },
+    {
+      "class_name": "Object",
+      "why_flagged": "Object ranked high with suspicion score 461472.",
+      "evidence": [
+        "retained growth = 154560 bytes",
+        "object growth = 2760",
+        "monotonic growth = True"
+      ],
+      "root_cause_hypothesis": "Objects likely survive across phases due to retained references (cache/listener/session lifecycle mismatch).",
+      "next_debugging_steps": [
+        "Filter heap snapshots by `Object` and inspect dominators/retainers.",
+        "Add lifecycle logging around creation and disposal points.",
+        "Capture a fourth snapshot after forced GC to validate survivorship."
+      ]
+    },
+    {
+      "class_name": "heap number",
+      "why_flagged": "heap number ranked high with suspicion score 328992.",
+      "evidence": [
+        "retained growth = 44160 bytes",
+        "object growth = 2760",
+        "monotonic growth = True"
+      ],
+      "root_cause_hypothesis": "Objects likely survive across phases due to retained references (cache/listener/session lifecycle mismatch).",
+      "next_debugging_steps": [
+        "Filter heap snapshots by `heap number` and inspect dominators/retainers.",
+        "Add lifecycle logging around creation and disposal points.",
+        "Capture a fourth snapshot after forced GC to validate survivorship."
+      ]
+    }
+  ],
+  "recommended_next_steps": [
+    "Inspect top suspect retainers in DevTools heap viewer.",
+    "Instrument creation/disposal boundaries in the target code path.",
+    "Repeat 3-snapshot run on representative workload and compare suspect stability."
+  ],
+  "artifacts": {
+    "perfetto_trace": "/Users/neilpendyala/Downloads/gemini_cli_investigative_prototypes/examples/outputs/node_leak_demo_bundle/investigation_trace.perfetto.json",
+    "normalized_trace_input": "/Users/neilpendyala/Downloads/gemini_cli_investigative_prototypes/examples/outputs/node_leak_demo_bundle/normalized_investigation.json"
+  }
+}

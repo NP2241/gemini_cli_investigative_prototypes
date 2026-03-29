@@ -1,0 +1,48 @@
+{
+  "kind": "investigation_bundle_v1",
+  "capture_metadata": {
+    "mode": "simulated_capture",
+    "simulate_input_dir": "/Users/neilpendyala/Downloads/gemini_cli_investigative_prototypes/examples/heapsnapshots_stable",
+    "raw_dir": "examples/outputs/evaluation/stable_bundle/raw",
+    "normalized_dir": "examples/outputs/evaluation/stable_bundle/normalized"
+  },
+  "snapshots": [
+    {
+      "label": "baseline",
+      "path": "examples/outputs/evaluation/stable_bundle/normalized/01_baseline.json",
+      "snapshot_id": "baseline",
+      "timestamp_ms": 0
+    },
+    {
+      "label": "mid",
+      "path": "examples/outputs/evaluation/stable_bundle/normalized/02_mid.json",
+      "snapshot_id": "mid",
+      "timestamp_ms": 15000
+    },
+    {
+      "label": "latest",
+      "path": "examples/outputs/evaluation/stable_bundle/normalized/03_latest.json",
+      "snapshot_id": "latest",
+      "timestamp_ms": 30000
+    }
+  ],
+  "triage": {
+    "kind": "three_snapshot_leak_triage",
+    "snapshots": {
+      "baseline": "baseline",
+      "mid": "mid",
+      "latest": "latest"
+    },
+    "top_suspects": []
+  },
+  "root_cause_suggestions": [],
+  "recommended_next_steps": [
+    "Inspect top suspect retainers in DevTools heap viewer.",
+    "Instrument creation/disposal boundaries in the target code path.",
+    "Repeat 3-snapshot run on representative workload and compare suspect stability."
+  ],
+  "artifacts": {
+    "perfetto_trace": "examples/outputs/evaluation/stable_bundle/investigation_trace.perfetto.json",
+    "normalized_trace_input": "examples/outputs/evaluation/stable_bundle/normalized_investigation.json"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "snapshot_id": "baseline",
+  "timestamp_ms": 0,
+  "total_objects": 4,
+  "total_self_size": 7350,
+  "total_retained_size": 16700,
+  "class_aggregates": [
+    {
+      "class_name": "RequestContext",
+      "object_count": 2,
+      "self_size": 4050,
+      "retained_size": 10100
+    },
+    {
+      "class_name": "Buffer",
+      "object_count": 1,
+      "self_size": 1800,
+      "retained_size": 3600
+    },
+    {
+      "class_name": "Array",
+      "object_count": 1,
+      "self_size": 1500,
+      "retained_size": 3000
+    }
+  ],
+  "top_classes_by_retained_size": [
+    {
+      "class_name": "RequestContext",
+      "object_count": 2,
+      "self_size": 4050,
+      "retained_size": 10100
+    },
+    {
+      "class_name": "Buffer",
+      "object_count": 1,
+      "self_size": 1800,
+      "retained_size": 3600
+    },
+    {
+      "class_name": "Array",
+      "object_count": 1,
+      "self_size": 1500,
+      "retained_size": 3000
+    }
+  ]
+}

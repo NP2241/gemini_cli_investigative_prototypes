@@ -1,0 +1,10 @@
+{
+  "kind": "reduction_stats_v1",
+  "input_bundle_path": "/Users/neilpendyala/Downloads/gemini_cli_investigative_prototypes/examples/outputs/node_leak_demo_bundle/investigation_bundle.json",
+  "raw_bytes": 8506,
+  "reduced_bytes": 2204,
+  "raw_token_proxy": 2126,
+  "reduced_token_proxy": 551,
+  "byte_reduction_ratio": 0.7409,
+  "token_reduction_ratio": 0.7408
+}

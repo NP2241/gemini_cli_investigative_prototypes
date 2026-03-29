@@ -1,0 +1,42 @@
+{
+  "kind": "investigation_query_results_v1",
+  "source_bundle": "examples/outputs/evaluation/stable_bundle/investigation_bundle.json",
+  "query_count": 5,
+  "queries": [
+    {
+      "query_id": "top_growth_suspects",
+      "description": "Top suspects by retained-size growth.",
+      "kept_count": 0,
+      "filtered_out_count": 0,
+      "results": []
+    },
+    {
+      "query_id": "monotonic_candidates",
+      "description": "Monotonic growth suspects with highest suspicion.",
+      "kept_count": 0,
+      "filtered_out_count": 0,
+      "results": []
+    },
+    {
+      "query_id": "root_cause_candidates",
+      "description": "Evidence-backed root-cause candidates from suggestions + triage.",
+      "kept_count": 0,
+      "filtered_out_count": 0,
+      "results": []
+    },
+    {
+      "query_id": "timeline_focus",
+      "description": "Compact findings for timeline annotations and perf investigation.",
+      "kept_count": 0,
+      "filtered_out_count": 0,
+      "results": []
+    },
+    {
+      "query_id": "anomaly_vs_baseline",
+      "description": "Classes that are more prominent in anomaly run vs baseline run.",
+      "kept_count": 0,
+      "filtered_out_count": 0,
+      "results": []
+    }
+  ]
+}

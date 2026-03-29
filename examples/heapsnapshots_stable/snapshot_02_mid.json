@@ -1,0 +1,10 @@
+{
+  "snapshot_id": "mid",
+  "timestamp_ms": 15000,
+  "objects": [
+    {"id": "11", "class_name": "RequestContext", "self_size": 2000, "retained_size": 5000},
+    {"id": "12", "class_name": "RequestContext", "self_size": 2050, "retained_size": 5100},
+    {"id": "13", "class_name": "Array", "self_size": 1500, "retained_size": 3000},
+    {"id": "14", "class_name": "Buffer", "self_size": 1800, "retained_size": 3600}
+  ]
+}

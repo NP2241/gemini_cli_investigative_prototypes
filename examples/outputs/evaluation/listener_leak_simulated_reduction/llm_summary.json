@@ -1,0 +1,72 @@
+{
+  "kind": "llm_facing_summary_v1",
+  "intent": "compact high-signal findings for downstream reasoning",
+  "source_bundle": "examples/outputs/evaluation/listener_bundle/investigation_bundle.json",
+  "reduced_findings": [
+    {
+      "query_id": "anomaly_vs_baseline",
+      "class_name": "EventListener",
+      "why_survived": "Growth materially higher than baseline run.",
+      "surviving_signal_score": 58180,
+      "evidence": {
+        "growth_bytes": null,
+        "suspicion_score": null
+      },
+      "hypothesis": null,
+      "next_steps": []
+    },
+    {
+      "query_id": "timeline_focus",
+      "class_name": "suspect:EventListener",
+      "why_survived": "Top suspicious classes selected for timeline signal.",
+      "surviving_signal_score": 40280,
+      "evidence": {
+        "growth_bytes": 17900,
+        "suspicion_score": 21680
+      },
+      "hypothesis": null,
+      "next_steps": []
+    },
+    {
+      "query_id": "anomaly_vs_baseline",
+      "class_name": "Closure",
+      "why_survived": "Growth materially higher than baseline run.",
+      "surviving_signal_score": 3540,
+      "evidence": {
+        "growth_bytes": null,
+        "suspicion_score": null
+      },
+      "hypothesis": null,
+      "next_steps": []
+    },
+    {
+      "query_id": "timeline_focus",
+      "class_name": "suspect:Closure",
+      "why_survived": "Top suspicious classes selected for timeline signal.",
+      "surviving_signal_score": 2590,
+      "evidence": {
+        "growth_bytes": 950,
+        "suspicion_score": 1140
+      },
+      "hypothesis": null,
+      "next_steps": []
+    },
+    {
+      "query_id": "top_growth_suspects",
+      "class_name": "Array",
+      "why_survived": "Ranked within top retained-size growth.",
+      "surviving_signal_score": 940,
+      "evidence": {
+        "growth_bytes": 200,
+        "suspicion_score": null
+      },
+      "hypothesis": null,
+      "next_steps": []
+    }
+  ],
+  "dropped_information": [
+    "Full per-class aggregates",
+    "Raw snapshots and heap graph detail",
+    "Lower-ranked suspects beyond reduction threshold"
+  ]
+}

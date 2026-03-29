@@ -1,0 +1,61 @@
+{
+  "pid": 1,
+  "tid": 1,
+  "memory_series": [
+    {
+      "timestamp_ms": 0,
+      "heap_used_mb": 0.0156,
+      "retained_mb": 0.0354
+    },
+    {
+      "timestamp_ms": 15000,
+      "heap_used_mb": 0.0234,
+      "retained_mb": 0.056
+    },
+    {
+      "timestamp_ms": 30000,
+      "heap_used_mb": 0.0333,
+      "retained_mb": 0.0859
+    }
+  ],
+  "phases": [
+    {
+      "label": "baseline",
+      "timestamp_ms": 0
+    },
+    {
+      "label": "mid",
+      "timestamp_ms": 15000
+    },
+    {
+      "label": "latest",
+      "timestamp_ms": 30000
+    }
+  ],
+  "findings": [
+    {
+      "timestamp_ms": 30000,
+      "class_name": "RequestContext",
+      "suspicion_score": 39800,
+      "total_retained_growth": 33000
+    },
+    {
+      "timestamp_ms": 30000,
+      "class_name": "Buffer",
+      "suspicion_score": 23120,
+      "total_retained_growth": 19100
+    },
+    {
+      "timestamp_ms": 30000,
+      "class_name": "String",
+      "suspicion_score": 600,
+      "total_retained_growth": 500
+    },
+    {
+      "timestamp_ms": 30000,
+      "class_name": "Array",
+      "suspicion_score": 480,
+      "total_retained_growth": 400
+    }
+  ]
+}

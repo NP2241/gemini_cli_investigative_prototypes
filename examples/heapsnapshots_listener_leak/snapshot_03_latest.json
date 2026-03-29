@@ -1,0 +1,13 @@
+{
+  "snapshot_id": "latest",
+  "timestamp_ms": 30000,
+  "objects": [
+    {"id": "21", "class_name": "EventListener", "self_size": 2200, "retained_size": 6200},
+    {"id": "22", "class_name": "EventListener", "self_size": 2300, "retained_size": 6500},
+    {"id": "23", "class_name": "EventListener", "self_size": 2250, "retained_size": 6400},
+    {"id": "24", "class_name": "EventListener", "self_size": 2150, "retained_size": 6000},
+    {"id": "25", "class_name": "Closure", "self_size": 1450, "retained_size": 3000},
+    {"id": "26", "class_name": "Closure", "self_size": 1400, "retained_size": 2950},
+    {"id": "27", "class_name": "Array", "self_size": 1000, "retained_size": 2000}
+  ]
+}

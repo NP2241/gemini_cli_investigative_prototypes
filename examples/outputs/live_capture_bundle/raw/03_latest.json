@@ -1,0 +1,17 @@
+{
+  "snapshot_id": "latest",
+  "timestamp_ms": 30000,
+  "objects": [
+    {"id": "21", "class_name": "RequestContext", "self_size": 4100, "retained_size": 11800},
+    {"id": "22", "class_name": "RequestContext", "self_size": 4200, "retained_size": 12200},
+    {"id": "23", "class_name": "RequestContext", "self_size": 4000, "retained_size": 11600},
+    {"id": "24", "class_name": "RequestContext", "self_size": 4150, "retained_size": 12000},
+    {"id": "25", "class_name": "Array", "self_size": 2100, "retained_size": 4300},
+    {"id": "26", "class_name": "Array", "self_size": 2080, "retained_size": 4200},
+    {"id": "27", "class_name": "Buffer", "self_size": 3100, "retained_size": 7600},
+    {"id": "28", "class_name": "Buffer", "self_size": 3150, "retained_size": 7800},
+    {"id": "29", "class_name": "Buffer", "self_size": 3200, "retained_size": 8000},
+    {"id": "30", "class_name": "Buffer", "self_size": 3250, "retained_size": 8100},
+    {"id": "31", "class_name": "String", "self_size": 1600, "retained_size": 2500}
+  ]
+}

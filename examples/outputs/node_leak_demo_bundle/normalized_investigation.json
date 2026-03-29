@@ -1,0 +1,97 @@
+{
+  "pid": 1,
+  "tid": 1,
+  "memory_series": [
+    {
+      "timestamp_ms": 661,
+      "heap_used_mb": 8.4102,
+      "retained_mb": 8.4102
+    },
+    {
+      "timestamp_ms": 6562,
+      "heap_used_mb": 19.6255,
+      "retained_mb": 19.6255
+    },
+    {
+      "timestamp_ms": 12553,
+      "heap_used_mb": 30.8209,
+      "retained_mb": 30.8209
+    }
+  ],
+  "phases": [
+    {
+      "label": "baseline",
+      "timestamp_ms": 661
+    },
+    {
+      "label": "mid",
+      "timestamp_ms": 6562
+    },
+    {
+      "label": "latest",
+      "timestamp_ms": 12553
+    }
+  ],
+  "findings": [
+    {
+      "timestamp_ms": 12553,
+      "class_name": "system / JSArrayBufferData",
+      "suspicion_score": 27407904,
+      "total_retained_growth": 22609920
+    },
+    {
+      "timestamp_ms": 12553,
+      "class_name": "Buffer",
+      "suspicion_score": 620448,
+      "total_retained_growth": 287040
+    },
+    {
+      "timestamp_ms": 12553,
+      "class_name": "ArrayBuffer",
+      "suspicion_score": 593952,
+      "total_retained_growth": 264960
+    },
+    {
+      "timestamp_ms": 12553,
+      "class_name": "Object",
+      "suspicion_score": 461472,
+      "total_retained_growth": 154560
+    },
+    {
+      "timestamp_ms": 12553,
+      "class_name": "heap number",
+      "suspicion_score": 328992,
+      "total_retained_growth": 44160
+    },
+    {
+      "timestamp_ms": 12553,
+      "class_name": "(object elements)",
+      "suspicion_score": 42318,
+      "total_retained_growth": 31432
+    },
+    {
+      "timestamp_ms": 12553,
+      "class_name": "system / TrustedByteArray",
+      "suspicion_score": 7492,
+      "total_retained_growth": 5160
+    },
+    {
+      "timestamp_ms": 12553,
+      "class_name": "",
+      "suspicion_score": 7257,
+      "total_retained_growth": 6048
+    },
+    {
+      "timestamp_ms": 12553,
+      "class_name": "Array",
+      "suspicion_score": 6366,
+      "total_retained_growth": 1472
+    },
+    {
+      "timestamp_ms": 12553,
+      "class_name": "system / ProtectedFixedArray",
+      "suspicion_score": 4580,
+      "total_retained_growth": 2984
+    }
+  ]
+}

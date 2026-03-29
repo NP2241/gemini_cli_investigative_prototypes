@@ -1,0 +1,11 @@
+{
+  "snapshot_id": "baseline",
+  "timestamp_ms": 0,
+  "objects": [
+    {"id": "1", "class_name": "EventListener", "self_size": 1500, "retained_size": 3500},
+    {"id": "2", "class_name": "EventListener", "self_size": 1600, "retained_size": 3700},
+    {"id": "3", "class_name": "Closure", "self_size": 1200, "retained_size": 2600},
+    {"id": "4", "class_name": "Closure", "self_size": 1100, "retained_size": 2400},
+    {"id": "5", "class_name": "Array", "self_size": 900, "retained_size": 1800}
+  ]
+}

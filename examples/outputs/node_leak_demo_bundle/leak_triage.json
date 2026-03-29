@@ -1,0 +1,110 @@
+{
+  "kind": "three_snapshot_leak_triage",
+  "snapshots": {
+    "baseline": "baseline",
+    "mid": "mid",
+    "latest": "latest"
+  },
+  "top_suspects": [
+    {
+      "class_name": "system / JSArrayBufferData",
+      "baseline_retained": 3942600,
+      "mid_retained": 15247560,
+      "latest_retained": 26552520,
+      "total_retained_growth": 22609920,
+      "object_growth": 2760,
+      "monotonic_growth": true,
+      "suspicion_score": 27407904
+    },
+    {
+      "class_name": "Buffer",
+      "baseline_retained": 50288,
+      "mid_retained": 193808,
+      "latest_retained": 337328,
+      "total_retained_growth": 287040,
+      "object_growth": 2760,
+      "monotonic_growth": true,
+      "suspicion_score": 620448
+    },
+    {
+      "class_name": "ArrayBuffer",
+      "baseline_retained": 49368,
+      "mid_retained": 181848,
+      "latest_retained": 314328,
+      "total_retained_growth": 264960,
+      "object_growth": 2760,
+      "monotonic_growth": true,
+      "suspicion_score": 593952
+    },
+    {
+      "class_name": "Object",
+      "baseline_retained": 62080,
+      "mid_retained": 139360,
+      "latest_retained": 216640,
+      "total_retained_growth": 154560,
+      "object_growth": 2760,
+      "monotonic_growth": true,
+      "suspicion_score": 461472
+    },
+    {
+      "class_name": "heap number",
+      "baseline_retained": 9088,
+      "mid_retained": 31168,
+      "latest_retained": 53248,
+      "total_retained_growth": 44160,
+      "object_growth": 2760,
+      "monotonic_growth": true,
+      "suspicion_score": 328992
+    },
+    {
+      "class_name": "(object elements)",
+      "baseline_retained": 44136,
+      "mid_retained": 59800,
+      "latest_retained": 75568,
+      "total_retained_growth": 31432,
+      "object_growth": 46,
+      "monotonic_growth": true,
+      "suspicion_score": 42318
+    },
+    {
+      "class_name": "system / TrustedByteArray",
+      "baseline_retained": 138976,
+      "mid_retained": 144136,
+      "latest_retained": 144136,
+      "total_retained_growth": 5160,
+      "object_growth": 13,
+      "monotonic_growth": true,
+      "suspicion_score": 7492
+    },
+    {
+      "class_name": "",
+      "baseline_retained": 422880,
+      "mid_retained": 428928,
+      "latest_retained": 428928,
+      "total_retained_growth": 6048,
+      "object_growth": -3,
+      "monotonic_growth": true,
+      "suspicion_score": 7257
+    },
+    {
+      "class_name": "Array",
+      "baseline_retained": 4064,
+      "mid_retained": 4800,
+      "latest_retained": 5536,
+      "total_retained_growth": 1472,
+      "object_growth": 46,
+      "monotonic_growth": true,
+      "suspicion_score": 6366
+    },
+    {
+      "class_name": "system / ProtectedFixedArray",
+      "baseline_retained": 2616,
+      "mid_retained": 5600,
+      "latest_retained": 5600,
+      "total_retained_growth": 2984,
+      "object_growth": 10,
+      "monotonic_growth": true,
+      "suspicion_score": 4580
+    }
+  ]
+}

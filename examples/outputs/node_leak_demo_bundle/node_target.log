@@ -1,0 +1,13 @@
+Debugger listening on ws://127.0.0.1:9229/fd2e0b18-19a8-4904-aca4-03a60d18ef4a
+For help, see: https://nodejs.org/en/docs/inspector
+[leaky_server] Running. Attach inspector and capture snapshots.
+[leaky_server] ticks=7 retained_contexts=420
+Debugger attached.
+[leaky_server] ticks=15 retained_contexts=900
+[leaky_server] ticks=23 retained_contexts=1380
+[leaky_server] ticks=31 retained_contexts=1860
+[leaky_server] ticks=39 retained_contexts=2340
+[leaky_server] ticks=47 retained_contexts=2820
+[leaky_server] ticks=55 retained_contexts=3300
+Debugger ending on ws://127.0.0.1:9229/fd2e0b18-19a8-4904-aca4-03a60d18ef4a
+For help, see: https://nodejs.org/en/docs/inspector

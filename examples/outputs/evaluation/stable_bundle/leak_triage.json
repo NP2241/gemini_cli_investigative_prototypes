@@ -1,0 +1,9 @@
+{
+  "kind": "three_snapshot_leak_triage",
+  "snapshots": {
+    "baseline": "baseline",
+    "mid": "mid",
+    "latest": "latest"
+  },
+  "top_suspects": []
+}

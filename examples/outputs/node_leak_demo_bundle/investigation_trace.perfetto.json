@@ -1,0 +1,237 @@
+{
+  "traceEvents": [
+    {
+      "name": "heap_used_mb",
+      "cat": "memory",
+      "ph": "C",
+      "ts": 661000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "value": 8.4102
+      }
+    },
+    {
+      "name": "retained_mb",
+      "cat": "memory",
+      "ph": "C",
+      "ts": 661000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "value": 8.4102
+      }
+    },
+    {
+      "name": "phase:baseline",
+      "cat": "capture_phase",
+      "ph": "i",
+      "s": "g",
+      "ts": 661000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "label": "baseline"
+      }
+    },
+    {
+      "name": "heap_used_mb",
+      "cat": "memory",
+      "ph": "C",
+      "ts": 6562000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "value": 19.6255
+      }
+    },
+    {
+      "name": "retained_mb",
+      "cat": "memory",
+      "ph": "C",
+      "ts": 6562000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "value": 19.6255
+      }
+    },
+    {
+      "name": "phase:mid",
+      "cat": "capture_phase",
+      "ph": "i",
+      "s": "g",
+      "ts": 6562000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "label": "mid"
+      }
+    },
+    {
+      "name": "heap_used_mb",
+      "cat": "memory",
+      "ph": "C",
+      "ts": 12553000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "value": 30.8209
+      }
+    },
+    {
+      "name": "retained_mb",
+      "cat": "memory",
+      "ph": "C",
+      "ts": 12553000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "value": 30.8209
+      }
+    },
+    {
+      "name": "phase:latest",
+      "cat": "capture_phase",
+      "ph": "i",
+      "s": "g",
+      "ts": 12553000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "label": "latest"
+      }
+    },
+    {
+      "name": "suspect:system / JSArrayBufferData",
+      "cat": "investigation",
+      "ph": "i",
+      "s": "g",
+      "ts": 12553000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "score": 27407904,
+        "growth_bytes": 22609920
+      }
+    },
+    {
+      "name": "suspect:Buffer",
+      "cat": "investigation",
+      "ph": "i",
+      "s": "g",
+      "ts": 12553000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "score": 620448,
+        "growth_bytes": 287040
+      }
+    },
+    {
+      "name": "suspect:ArrayBuffer",
+      "cat": "investigation",
+      "ph": "i",
+      "s": "g",
+      "ts": 12553000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "score": 593952,
+        "growth_bytes": 264960
+      }
+    },
+    {
+      "name": "suspect:Object",
+      "cat": "investigation",
+      "ph": "i",
+      "s": "g",
+      "ts": 12553000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "score": 461472,
+        "growth_bytes": 154560
+      }
+    },
+    {
+      "name": "suspect:heap number",
+      "cat": "investigation",
+      "ph": "i",
+      "s": "g",
+      "ts": 12553000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "score": 328992,
+        "growth_bytes": 44160
+      }
+    },
+    {
+      "name": "suspect:(object elements)",
+      "cat": "investigation",
+      "ph": "i",
+      "s": "g",
+      "ts": 12553000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "score": 42318,
+        "growth_bytes": 31432
+      }
+    },
+    {
+      "name": "suspect:system / TrustedByteArray",
+      "cat": "investigation",
+      "ph": "i",
+      "s": "g",
+      "ts": 12553000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "score": 7492,
+        "growth_bytes": 5160
+      }
+    },
+    {
+      "name": "suspect:",
+      "cat": "investigation",
+      "ph": "i",
+      "s": "g",
+      "ts": 12553000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "score": 7257,
+        "growth_bytes": 6048
+      }
+    },
+    {
+      "name": "suspect:Array",
+      "cat": "investigation",
+      "ph": "i",
+      "s": "g",
+      "ts": 12553000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "score": 6366,
+        "growth_bytes": 1472
+      }
+    },
+    {
+      "name": "suspect:system / ProtectedFixedArray",
+      "cat": "investigation",
+      "ph": "i",
+      "s": "g",
+      "ts": 12553000,
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "score": 4580,
+        "growth_bytes": 2984
+      }
+    }
+  ],
+  "displayTimeUnit": "ms"
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "reduction_stats_v1",
+  "input_bundle_path": "examples/outputs/node_leak_demo_bundle/investigation_bundle.json",
+  "raw_bytes": 8506,
+  "reduced_bytes": 2138,
+  "raw_token_proxy": 2126,
+  "reduced_token_proxy": 534,
+  "byte_reduction_ratio": 0.7486,
+  "token_reduction_ratio": 0.7488
+}

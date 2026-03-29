@@ -1,0 +1,11 @@
+{
+  "kind": "llm_facing_summary_v1",
+  "intent": "compact high-signal findings for downstream reasoning",
+  "source_bundle": "examples/outputs/evaluation/stable_bundle/investigation_bundle.json",
+  "reduced_findings": [],
+  "dropped_information": [
+    "Full per-class aggregates",
+    "Raw snapshots and heap graph detail",
+    "Lower-ranked suspects beyond reduction threshold"
+  ]
+}

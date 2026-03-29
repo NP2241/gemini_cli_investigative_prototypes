@@ -1,0 +1,272 @@
+{
+  "kind": "investigation_query_results_v1",
+  "source_bundle": "/Users/neilpendyala/Downloads/gemini_cli_investigative_prototypes/examples/outputs/node_leak_demo_bundle/investigation_bundle.json",
+  "query_count": 5,
+  "queries": [
+    {
+      "query_id": "top_growth_suspects",
+      "description": "Top suspects by retained-size growth.",
+      "kept_count": 5,
+      "filtered_out_count": 5,
+      "results": [
+        {
+          "class_name": "system / JSArrayBufferData",
+          "total_retained_growth": 22609920,
+          "monotonic_growth": true,
+          "surviving_signal_score": 50294324,
+          "why_survived": "Ranked within top retained-size growth."
+        },
+        {
+          "class_name": "Buffer",
+          "total_retained_growth": 287040,
+          "monotonic_growth": true,
+          "surviving_signal_score": 1183988,
+          "why_survived": "Ranked within top retained-size growth."
+        },
+        {
+          "class_name": "ArrayBuffer",
+          "total_retained_growth": 264960,
+          "monotonic_growth": true,
+          "surviving_signal_score": 1135412,
+          "why_survived": "Ranked within top retained-size growth."
+        },
+        {
+          "class_name": "Object",
+          "total_retained_growth": 154560,
+          "monotonic_growth": true,
+          "surviving_signal_score": 892532,
+          "why_survived": "Ranked within top retained-size growth."
+        },
+        {
+          "class_name": "heap number",
+          "total_retained_growth": 44160,
+          "monotonic_growth": true,
+          "surviving_signal_score": 649652,
+          "why_survived": "Ranked within top retained-size growth."
+        }
+      ]
+    },
+    {
+      "query_id": "monotonic_candidates",
+      "description": "Monotonic growth suspects with highest suspicion.",
+      "kept_count": 5,
+      "filtered_out_count": 5,
+      "results": [
+        {
+          "class_name": "system / JSArrayBufferData",
+          "suspicion_score": 27407904,
+          "object_growth": 2760,
+          "surviving_signal_score": 50294324,
+          "why_survived": "Monotonic across snapshots with strong suspicion score."
+        },
+        {
+          "class_name": "Buffer",
+          "suspicion_score": 620448,
+          "object_growth": 2760,
+          "surviving_signal_score": 1183988,
+          "why_survived": "Monotonic across snapshots with strong suspicion score."
+        },
+        {
+          "class_name": "ArrayBuffer",
+          "suspicion_score": 593952,
+          "object_growth": 2760,
+          "surviving_signal_score": 1135412,
+          "why_survived": "Monotonic across snapshots with strong suspicion score."
+        },
+        {
+          "class_name": "Object",
+          "suspicion_score": 461472,
+          "object_growth": 2760,
+          "surviving_signal_score": 892532,
+          "why_survived": "Monotonic across snapshots with strong suspicion score."
+        },
+        {
+          "class_name": "heap number",
+          "suspicion_score": 328992,
+          "object_growth": 2760,
+          "surviving_signal_score": 649652,
+          "why_survived": "Monotonic across snapshots with strong suspicion score."
+        }
+      ]
+    },
+    {
+      "query_id": "root_cause_candidates",
+      "description": "Evidence-backed root-cause candidates from suggestions + triage.",
+      "kept_count": 5,
+      "filtered_out_count": 0,
+      "results": [
+        {
+          "class_name": "system / JSArrayBufferData",
+          "why_survived": "system / JSArrayBufferData ranked high with suspicion score 27407904.",
+          "evidence": [
+            "retained growth = 22609920 bytes",
+            "object growth = 2760"
+          ],
+          "root_cause_hypothesis": "Objects likely survive across phases due to retained references (cache/listener/session lifecycle mismatch).",
+          "next_debugging_steps": [
+            "Filter heap snapshots by `system / JSArrayBufferData` and inspect dominators/retainers.",
+            "Add lifecycle logging around creation and disposal points."
+          ],
+          "suspicion_score": 27407904,
+          "surviving_signal_score": 50294324
+        },
+        {
+          "class_name": "Buffer",
+          "why_survived": "Buffer ranked high with suspicion score 620448.",
+          "evidence": [
+            "retained growth = 287040 bytes",
+            "object growth = 2760"
+          ],
+          "root_cause_hypothesis": "Objects likely survive across phases due to retained references (cache/listener/session lifecycle mismatch).",
+          "next_debugging_steps": [
+            "Filter heap snapshots by `Buffer` and inspect dominators/retainers.",
+            "Add lifecycle logging around creation and disposal points."
+          ],
+          "suspicion_score": 620448,
+          "surviving_signal_score": 1183988
+        },
+        {
+          "class_name": "ArrayBuffer",
+          "why_survived": "ArrayBuffer ranked high with suspicion score 593952.",
+          "evidence": [
+            "retained growth = 264960 bytes",
+            "object growth = 2760"
+          ],
+          "root_cause_hypothesis": "Objects likely survive across phases due to retained references (cache/listener/session lifecycle mismatch).",
+          "next_debugging_steps": [
+            "Filter heap snapshots by `ArrayBuffer` and inspect dominators/retainers.",
+            "Add lifecycle logging around creation and disposal points."
+          ],
+          "suspicion_score": 593952,
+          "surviving_signal_score": 1135412
+        },
+        {
+          "class_name": "Object",
+          "why_survived": "Object ranked high with suspicion score 461472.",
+          "evidence": [
+            "retained growth = 154560 bytes",
+            "object growth = 2760"
+          ],
+          "root_cause_hypothesis": "Objects likely survive across phases due to retained references (cache/listener/session lifecycle mismatch).",
+          "next_debugging_steps": [
+            "Filter heap snapshots by `Object` and inspect dominators/retainers.",
+            "Add lifecycle logging around creation and disposal points."
+          ],
+          "suspicion_score": 461472,
+          "surviving_signal_score": 892532
+        },
+        {
+          "class_name": "heap number",
+          "why_survived": "heap number ranked high with suspicion score 328992.",
+          "evidence": [
+            "retained growth = 44160 bytes",
+            "object growth = 2760"
+          ],
+          "root_cause_hypothesis": "Objects likely survive across phases due to retained references (cache/listener/session lifecycle mismatch).",
+          "next_debugging_steps": [
+            "Filter heap snapshots by `heap number` and inspect dominators/retainers.",
+            "Add lifecycle logging around creation and disposal points."
+          ],
+          "suspicion_score": 328992,
+          "surviving_signal_score": 649652
+        }
+      ]
+    },
+    {
+      "query_id": "timeline_focus",
+      "description": "Compact findings for timeline annotations and perf investigation.",
+      "kept_count": 5,
+      "filtered_out_count": 5,
+      "results": [
+        {
+          "event_name": "suspect:system / JSArrayBufferData",
+          "timestamp_ms": 12553,
+          "growth_bytes": 22609920,
+          "suspicion_score": 27407904,
+          "surviving_signal_score": 50294324,
+          "why_survived": "Top suspicious classes selected for timeline signal."
+        },
+        {
+          "event_name": "suspect:Buffer",
+          "timestamp_ms": 12553,
+          "growth_bytes": 287040,
+          "suspicion_score": 620448,
+          "surviving_signal_score": 1183988,
+          "why_survived": "Top suspicious classes selected for timeline signal."
+        },
+        {
+          "event_name": "suspect:ArrayBuffer",
+          "timestamp_ms": 12553,
+          "growth_bytes": 264960,
+          "suspicion_score": 593952,
+          "surviving_signal_score": 1135412,
+          "why_survived": "Top suspicious classes selected for timeline signal."
+        },
+        {
+          "event_name": "suspect:Object",
+          "timestamp_ms": 12553,
+          "growth_bytes": 154560,
+          "suspicion_score": 461472,
+          "surviving_signal_score": 892532,
+          "why_survived": "Top suspicious classes selected for timeline signal."
+        },
+        {
+          "event_name": "suspect:heap number",
+          "timestamp_ms": 12553,
+          "growth_bytes": 44160,
+          "suspicion_score": 328992,
+          "surviving_signal_score": 649652,
+          "why_survived": "Top suspicious classes selected for timeline signal."
+        }
+      ]
+    },
+    {
+      "query_id": "anomaly_vs_baseline",
+      "description": "Classes that are more prominent in anomaly run vs baseline run.",
+      "kept_count": 5,
+      "filtered_out_count": 5,
+      "results": [
+        {
+          "class_name": "system / JSArrayBufferData",
+          "anomaly_delta_growth": 22609920,
+          "current_growth": 22609920,
+          "baseline_growth": 0,
+          "surviving_signal_score": 72904244,
+          "why_survived": "Growth materially higher than baseline run."
+        },
+        {
+          "class_name": "Buffer",
+          "anomaly_delta_growth": 267940,
+          "current_growth": 287040,
+          "baseline_growth": 19100,
+          "surviving_signal_score": 1451928,
+          "why_survived": "Growth materially higher than baseline run."
+        },
+        {
+          "class_name": "ArrayBuffer",
+          "anomaly_delta_growth": 264960,
+          "current_growth": 264960,
+          "baseline_growth": 0,
+          "surviving_signal_score": 1400372,
+          "why_survived": "Growth materially higher than baseline run."
+        },
+        {
+          "class_name": "Object",
+          "anomaly_delta_growth": 154560,
+          "current_growth": 154560,
+          "baseline_growth": 0,
+          "surviving_signal_score": 1047092,
+          "why_survived": "Growth materially higher than baseline run."
+        },
+        {
+          "class_name": "heap number",
+          "anomaly_delta_growth": 44160,
+          "current_growth": 44160,
+          "baseline_growth": 0,
+          "surviving_signal_score": 693812,
+          "why_survived": "Growth materially higher than baseline run."
+        }
+      ]
+    }
+  ]
+}

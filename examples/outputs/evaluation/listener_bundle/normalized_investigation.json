@@ -1,0 +1,55 @@
+{
+  "pid": 1,
+  "tid": 1,
+  "memory_series": [
+    {
+      "timestamp_ms": 0,
+      "heap_used_mb": 0.006,
+      "retained_mb": 0.0134
+    },
+    {
+      "timestamp_ms": 15000,
+      "heap_used_mb": 0.0086,
+      "retained_mb": 0.0206
+    },
+    {
+      "timestamp_ms": 30000,
+      "heap_used_mb": 0.0122,
+      "retained_mb": 0.0315
+    }
+  ],
+  "phases": [
+    {
+      "label": "baseline",
+      "timestamp_ms": 0
+    },
+    {
+      "label": "mid",
+      "timestamp_ms": 15000
+    },
+    {
+      "label": "latest",
+      "timestamp_ms": 30000
+    }
+  ],
+  "findings": [
+    {
+      "timestamp_ms": 30000,
+      "class_name": "EventListener",
+      "suspicion_score": 21680,
+      "total_retained_growth": 17900
+    },
+    {
+      "timestamp_ms": 30000,
+      "class_name": "Closure",
+      "suspicion_score": 1140,
+      "total_retained_growth": 950
+    },
+    {
+      "timestamp_ms": 30000,
+      "class_name": "Array",
+      "suspicion_score": 240,
+      "total_retained_growth": 200
+    }
+  ]
+}

@@ -30,6 +30,19 @@ def _instant_event(ts_us: int, name: str, args: dict[str, Any], pid: int, tid: i
     }
 
 
+def _phase_event(ts_us: int, label: str, pid: int, tid: int) -> dict[str, Any]:
+    return {
+        "name": f"phase:{label}",
+        "cat": "capture_phase",
+        "ph": "i",
+        "s": "g",
+        "ts": ts_us,
+        "pid": pid,
+        "tid": tid,
+        "args": {"label": label},
+    }
+
+
 def export_perfetto_trace(input_path: Path, output_path: Path) -> dict[str, Any]:
     with input_path.open("r", encoding="utf-8") as f:
         payload = json.load(f)
@@ -41,8 +54,14 @@ def export_perfetto_trace(input_path: Path, output_path: Path) -> dict[str, Any]
     for point in payload.get("memory_series", []):
         ts_us = int(point["timestamp_ms"]) * 1000
         events.append(_counter_event(ts_us, "heap_used_mb", float(point["heap_used_mb"]), pid, tid))
+        if "retained_mb" in point:
+            events.append(_counter_event(ts_us, "retained_mb", float(point["retained_mb"]), pid, tid))
         if "rss_mb" in point:
             events.append(_counter_event(ts_us, "rss_mb", float(point["rss_mb"]), pid, tid))
+
+    for phase in payload.get("phases", []):
+        ts_us = int(phase.get("timestamp_ms", 0)) * 1000
+        events.append(_phase_event(ts_us, str(phase.get("label", "unknown")), pid, tid))
 
     for finding in payload.get("findings", []):
         ts_us = int(finding.get("timestamp_ms", 0)) * 1000

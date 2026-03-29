@@ -1,0 +1,72 @@
+{
+  "kind": "llm_facing_summary_v1",
+  "intent": "compact high-signal findings for downstream reasoning",
+  "source_bundle": "/Users/neilpendyala/Downloads/gemini_cli_investigative_prototypes/examples/outputs/node_leak_demo_bundle/investigation_bundle.json",
+  "reduced_findings": [
+    {
+      "query_id": "anomaly_vs_baseline",
+      "class_name": "system / JSArrayBufferData",
+      "why_survived": "Growth materially higher than baseline run.",
+      "surviving_signal_score": 72904244,
+      "evidence": {
+        "growth_bytes": null,
+        "suspicion_score": null
+      },
+      "hypothesis": null,
+      "next_steps": []
+    },
+    {
+      "query_id": "timeline_focus",
+      "class_name": "suspect:system / JSArrayBufferData",
+      "why_survived": "Top suspicious classes selected for timeline signal.",
+      "surviving_signal_score": 50294324,
+      "evidence": {
+        "growth_bytes": 22609920,
+        "suspicion_score": 27407904
+      },
+      "hypothesis": null,
+      "next_steps": []
+    },
+    {
+      "query_id": "anomaly_vs_baseline",
+      "class_name": "Buffer",
+      "why_survived": "Growth materially higher than baseline run.",
+      "surviving_signal_score": 1451928,
+      "evidence": {
+        "growth_bytes": null,
+        "suspicion_score": null
+      },
+      "hypothesis": null,
+      "next_steps": []
+    },
+    {
+      "query_id": "anomaly_vs_baseline",
+      "class_name": "ArrayBuffer",
+      "why_survived": "Growth materially higher than baseline run.",
+      "surviving_signal_score": 1400372,
+      "evidence": {
+        "growth_bytes": null,
+        "suspicion_score": null
+      },
+      "hypothesis": null,
+      "next_steps": []
+    },
+    {
+      "query_id": "timeline_focus",
+      "class_name": "suspect:Buffer",
+      "why_survived": "Top suspicious classes selected for timeline signal.",
+      "surviving_signal_score": 1183988,
+      "evidence": {
+        "growth_bytes": 287040,
+        "suspicion_score": 620448
+      },
+      "hypothesis": null,
+      "next_steps": []
+    }
+  ],
+  "dropped_information": [
+    "Full per-class aggregates",
+    "Raw snapshots and heap graph detail",
+    "Lower-ranked suspects beyond reduction threshold"
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "kind": "investigation_bundle_v1",
+  "capture_metadata": {
+    "mode": "simulated_capture",
+    "simulate_input_dir": "examples/heapsnapshots",
+    "raw_dir": "examples/outputs/live_capture_bundle/raw",
+    "normalized_dir": "examples/outputs/live_capture_bundle/normalized"
+  },
+  "snapshots": [
+    {
+      "label": "baseline",
+      "path": "examples/outputs/live_capture_bundle/normalized/01_baseline.json",
+      "snapshot_id": "baseline",
+      "timestamp_ms": 0
+    },
+    {
+      "label": "mid",
+      "path": "examples/outputs/live_capture_bundle/normalized/02_mid.json",
+      "snapshot_id": "mid",
+      "timestamp_ms": 15000
+    },
+    {
+      "label": "latest",
+      "path": "examples/outputs/live_capture_bundle/normalized/03_latest.json",
+      "snapshot_id": "latest",
+      "timestamp_ms": 30000
+    }
+  ],
+  "triage": {
+    "kind": "three_snapshot_leak_triage",
+    "snapshots": {
+      "baseline": "baseline",
+      "mid": "mid",
+      "latest": "latest"
+    },
+    "top_suspects": [
+      {
+        "class_name": "RequestContext",
+        "baseline_retained": 14600,
+        "mid_retained": 26600,
+        "latest_retained": 47600,
+        "total_retained_growth": 33000,
+        "object_growth": 2,
+        "monotonic_growth": true,
+        "suspicion_score": 39800
+      },
+      {
+        "class_name": "Buffer",
+        "baseline_retained": 12400,
+        "mid_retained": 21500,
+        "latest_retained": 31500,
+        "total_retained_growth": 19100,
+        "object_growth": 2,
+        "monotonic_growth": true,
+        "suspicion_score": 23120
+      },
+      {
+        "class_name": "String",
+        "baseline_retained": 2000,
+        "mid_retained": 2300,
+        "latest_retained": 2500,
+        "total_retained_growth": 500,
+        "object_growth": 0,
+        "monotonic_growth": true,
+        "suspicion_score": 600
+      },
+      {
+        "class_name": "Array",
+        "baseline_retained": 8100,
+        "mid_retained": 8350,
+        "latest_retained": 8500,
+        "total_retained_growth": 400,
+        "object_growth": 0,
+        "monotonic_growth": true,
+        "suspicion_score": 480
+      }
+    ]
+  },
+  "root_cause_suggestions": [
+    {
+      "class_name": "RequestContext",
+      "why_flagged": "RequestContext ranked high with suspicion score 39800.",
+      "evidence": [
+        "retained growth = 33000 bytes",
+        "object growth = 2",
+        "monotonic growth = True"
+      ],
+      "root_cause_hypothesis": "Objects likely survive across phases due to retained references (cache/listener/session lifecycle mismatch).",
+      "next_debugging_steps": [
+        "Filter heap snapshots by `RequestContext` and inspect dominators/retainers.",
+        "Add lifecycle logging around creation and disposal points.",
+        "Capture a fourth snapshot after forced GC to validate survivorship."
+      ]
+    },
+    {
+      "class_name": "Buffer",
+      "why_flagged": "Buffer ranked high with suspicion score 23120.",
+      "evidence": [
+        "retained growth = 19100 bytes",
+        "object growth = 2",
+        "monotonic growth = True"
+      ],
+      "root_cause_hypothesis": "Objects likely survive across phases due to retained references (cache/listener/session lifecycle mismatch).",
+      "next_debugging_steps": [
+        "Filter heap snapshots by `Buffer` and inspect dominators/retainers.",
+        "Add lifecycle logging around creation and disposal points.",
+        "Capture a fourth snapshot after forced GC to validate survivorship."
+      ]
+    },
+    {
+      "class_name": "String",
+      "why_flagged": "String ranked high with suspicion score 600.",
+      "evidence": [
+        "retained growth = 500 bytes",
+        "object growth = 0",
+        "monotonic growth = True"
+      ],
+      "root_cause_hypothesis": "Retained bytes rise steadily; investigate long-lived owners and roots.",
+      "next_debugging_steps": [
+        "Filter heap snapshots by `String` and inspect dominators/retainers.",
+        "Add lifecycle logging around creation and disposal points.",
+        "Capture a fourth snapshot after forced GC to validate survivorship."
+      ]
+    },
+    {
+      "class_name": "Array",
+      "why_flagged": "Array ranked high with suspicion score 480.",
+      "evidence": [
+        "retained growth = 400 bytes",
+        "object growth = 0",
+        "monotonic growth = True"
+      ],
+      "root_cause_hypothesis": "Retained bytes rise steadily; investigate long-lived owners and roots.",
+      "next_debugging_steps": [
+        "Filter heap snapshots by `Array` and inspect dominators/retainers.",
+        "Add lifecycle logging around creation and disposal points.",
+        "Capture a fourth snapshot after forced GC to validate survivorship."
+      ]
+    }
+  ],
+  "recommended_next_steps": [
+    "Inspect top suspect retainers in DevTools heap viewer.",
+    "Instrument creation/disposal boundaries in the target code path.",
+    "Repeat 3-snapshot run on representative workload and compare suspect stability."
+  ],
+  "artifacts": {
+    "perfetto_trace": "examples/outputs/live_capture_bundle/investigation_trace.perfetto.json",
+    "normalized_trace_input": "examples/outputs/live_capture_bundle/normalized_investigation.json"
+  }
+}
